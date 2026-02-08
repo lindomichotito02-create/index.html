@@ -1,0 +1,255 @@
+<meta name='viewport' content='width=device-width, initial-scale=1'/><!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mascriolloquelpabellon - Buscador</title>
+    <style>
+      
+        :root {
+            --amarillo: #FFD700;
+            --azul: #003893;
+            --rojo: #CE1126;
+            --blanco: #ffffff;
+            --fondo: #f4f4f9;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--fondo);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+       
+        .background-shapes {
+            position: absolute;
+            width: 100%;
+            height: 100%;
+            z-index: -1;
+            overflow: hidden;
+        }
+
+        .shape {
+            position: absolute;
+            border-radius: 50%;
+            opacity: 0.1;
+            animation: float 20s infinite linear;
+        }
+
+        .s1 { width: 300px; height: 300px; background: var(--amarillo); top: -50px; left: -50px; }
+        .s2 { width: 400px; height: 400px; background: var(--azul); bottom: -100px; right: -50px; animation-delay: -5s; }
+        .s3 { width: 200px; height: 200px; background: var(--rojo); top: 40%; left: 20%; animation-delay: -10s; }
+
+        @keyframes float {
+            0% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(50px, 50px) rotate(180deg); }
+            100% { transform: translate(0, 0) rotate(360deg); }
+        }
+
+       
+        .search-container {
+            background: var(--blanco);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.1);
+            text-align: center;
+            width: 90%;
+            max-width: 600px;
+            border-top: 5px solid var(--amarillo);
+            border-right: 5px solid var(--azul);
+            border-bottom: 5px solid var(--rojo);
+            transition: transform 0.3s ease;
+        }
+
+        .search-container:hover {
+            transform: translateY(-5px);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 30px;
+            font-size: 2.5rem;
+            letter-spacing: -1px;
+        }
+
+        h1 span {
+            background: linear-gradient(90deg, var(--amarillo), var(--azul), var(--rojo));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        
+        .search-box {
+            position: relative;
+            margin-bottom: 20px;
+        }
+
+        input[type="text"] {
+            width: 100%;
+            padding: 15px 20px;
+            font-size: 1.1rem;
+            border: 2px solid #ddd;
+            border-radius: 50px;
+            outline: none;
+            transition: all 0.3s ease;
+            box-sizing: border-box;
+        }
+
+        input[type="text"]:focus {
+            border-color: var(--azul);
+            box-shadow: 0 0 15px rgba(0, 56, 147, 0.2);
+        }
+
+        
+        .engine-selector {
+            margin-bottom: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+
+        .engine-option {
+            cursor: pointer;
+            padding: 8px 15px;
+            border-radius: 20px;
+            border: 1px solid #ddd;
+            font-size: 0.9rem;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .engine-option:hover {
+            background-color: #f0f0f0;
+        }
+
+        input[type="radio"] {
+            display: none;
+        }
+
+        input[type="radio"]:checked + label {
+            background-color: var(--azul);
+            color: white;
+            border-color: var(--azul);
+            font-weight: bold;
+            box-shadow: 0 4px 10px rgba(0, 56, 147, 0.3);
+        }
+
+        
+        button {
+            background: linear-gradient(45deg, var(--azul), var(--rojo));
+            color: white;
+            border: none;
+            padding: 15px 40px;
+            font-size: 1.1rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.2s, box-shadow 0.2s;
+            font-weight: bold;
+        }
+
+        button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 10px 20px rgba(206, 17, 38, 0.4);
+        }
+
+        button:active {
+            transform: scale(0.95);
+        }
+
+        .footer-text {
+            margin-top: 20px;
+            font-size: 0.8rem;
+            color: #888;
+        }
+
+    </style>
+</head>
+<body>
+
+    <div class="background-shapes">
+        <div class="shape s1"></div>
+        <div class="shape s2"></div>
+        <div class="shape s3"></div>
+    </div>
+
+    <div class="search-container">
+        <h1>Mascriolloquel<span>pabellon</span></h1>
+        
+        <div class="engine-selector">
+            <input type="radio" id="google" name="engine" value="google" checked>
+            <label for="google" class="engine-option">
+                <span>G</span> Google
+            </label>
+
+            <input type="radio" id="gemini" name="engine" value="gemini">
+            <label for="gemini" class="engine-option">
+                <span>✨</span> Gemini
+            </label>
+
+            <input type="radio" id="duck" name="engine" value="duck">
+            <label for="duck" class="engine-option">
+                <span>🦆</span> Privado
+            </label>
+        </div>
+
+        <div class="search-box">
+            <input type="text" id="searchInput" placeholder="¿Qué estás buscando hoy, chamo?" autofocus>
+        </div>
+
+        <button onclick="realizarBusqueda()">¡Échale Pichón!</button>
+
+        <p class="footer-text">Búsqueda rápida • Segura • 100% Criolla</p>
+    </div>
+
+    <script>
+        
+
+        
+        function realizarBusqueda() {
+            const query = document.getElementById('searchInput').value;
+            const engine = document.querySelector('input[name="engine"]:checked').value;
+
+            
+            if (!query.trim()) {
+                alert("Epa, escribe algo primero.");
+                return;
+            }
+
+            let url = "";
+
+           
+            switch (engine) {
+                case 'google':
+                    url = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+                    break;
+                case 'gemini':
+                   
+                    url = `https://gemini.google.com/app?q=${encodeURIComponent(query)}`; // Nota: El soporte de parámetros en Gemini web varía
+                    break;
+                case 'duck':
+                    url = `https://duckduckgo.com/?q=${encodeURIComponent(query)}`;
+                    break;
+                default:
+                    url = `https://www.google.com/search?q=${encodeURIComponent(query)}`;
+            }
+
+           
+            window.location.href = 
+            
+        document.getElementById('searchInput').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                realizarBusqueda();
+            }
+        });
+    </script>
+
+</body>
+</html>
